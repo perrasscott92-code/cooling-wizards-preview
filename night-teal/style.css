@@ -1,0 +1,53 @@
+/* Option 3: Night teal */
+:root{
+  color-scheme:dark;
+  --bg:#12201f;--ink:#f2f7f6;--muted:#a9c2c0;--line:#2a4140;--card:#1a2e2d;
+  --brand:#2f4f4f;--accent:#5fe0e6;--accent-ink:#12201f;--link:#5fe0e6;--icon:#5fe0e6;--focus:#5fe0e6;--kicker:#5fe0e6;
+  --head-font:"Space Grotesk",system-ui,sans-serif;--head-weight:700;--body-font:Inter,system-ui,sans-serif;
+  --radius:20px;--btn-radius:999px;--h1:76px;--h2:48px;
+  --promo-bg:#5fe0e6;--promo-ink:#12201f;
+  --header-bg:#12201f;--header-ink:#f2f7f6;--header-muted:#a9c2c0;--nav-mark:#5fe0e6;
+  --pagehead-bg:#12201f;--pagehead-ink:#f2f7f6;--pagehead-muted:#a9c2c0;--pagehead-border:1px solid #2a4140;
+  --band-bg:#2f4f4f;--band-ink:#f2f7f6;--band-muted:#d3e2e1;--band-btn-bg:#5fe0e6;--band-btn-ink:#12201f;
+  --field-bg:#12201f;--field-ink:#f2f7f6;--field-border:2px solid #355454;--field-radius:12px;
+  --foot-bg:#12201f;--foot-ink:#a9c2c0;--foot-head:#f2f7f6;--foot-muted:#7f9b99;--foot-line:#2a4140;--foot-border:1px solid #2a4140;
+}
+.brand small{color:#a9c2c0}
+.brand .logo{--logo-w:48px}
+.call{border:2px solid #5fe0e6;border-radius:999px;padding:7px 18px;color:#5fe0e6}
+.call small{display:none}
+.call b{font-size:18px}
+.sparkles{display:block}
+
+/* hero: centered, wide photo */
+main>.hero{text-align:center;padding-top:clamp(48px,6vw,80px)}
+.hero-text{position:relative;max-width:960px}
+.hero .lead{margin-inline:auto}
+.hero .btns{justify-content:center}
+.hero-media{position:relative;margin-top:48px}
+.hero-media img{aspect-ratio:21/9;border-radius:24px 24px 0 0}
+.hero::after{content:"";position:absolute;left:50%;bottom:-40%;width:110%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#2f4f4f;opacity:.35;z-index:-1}
+.hero{isolation:isolate}
+
+/* highlights strip */
+.highlights{background:#1a2e2d;padding-block:28px!important}
+.hl-list{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+.hl-list li{flex-direction:row}
+.hl-text{font-weight:600}
+
+/* cards */
+.svc{background:#1a2e2d;border-radius:20px;padding:32px}
+.svc-row-media img{border-radius:20px}
+.work-grid figure{background:#1a2e2d;border-radius:20px;overflow:hidden}
+.work-grid img{aspect-ratio:1/1;border-radius:0}
+.work-grid figcaption{padding:20px 24px 24px}
+.about-teaser{background:#2f4f4f}
+.about-teaser .brands{color:#d3e2e1}
+.about-teaser .more{color:#5fe0e6}
+.split-media{flex:0 1 400px}
+form.quote{--form-bg:#1a2e2d;--form-pad:clamp(24px,3vw,36px);--form-muted:#a9c2c0}
+.hours th,.hours td{border-color:#2a4140}
+.video video{border-radius:20px}
+.masonry img{border-radius:16px}
+.post{border-color:#2a4140}
+.draft{background:#2f4f4f;color:#f2f7f6;border-color:#4a6c6b}
