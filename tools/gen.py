@@ -33,10 +33,10 @@ WORK = [
     ('Evaporator Coil Inspection', 'We will inspect your evaporator coil in every visit!', 'evap-coil.jpg', 'Indoor evaporator coil', 'center 40%'),
 ]
 VID = 'https://img1.wsimg.com/blobby/go/ec58a76c-9485-4aef-99af-0503d1891115/video/'
-VIDEOS = [
-    (VID + 'Video%20Project%20(4).mp4', 'Multi-Zone Mini Split Install!', '', 'mini-split.jpg'),
-    (VID + '20250514_110341.mp4', 'Blow-In Insulation Services!', 'Save money during extreme seasons with a properly insulated home! Reach out for your Free Inspection!', 'insulation-truck.jpg'),
-    (VID + '20250627_123822.mp4', '', '', 'diagnostics.jpg'),
+VIDEOS = [  # in the order and with the captions his gallery page uses
+    (VID + '20250627_123822.mp4', 'Multi-Zone Mini Split Install!', ''),
+    (VID + 'Video%20Project%20(4).mp4', 'Blow-In Insulation Services!', 'Save money during extreme seasons with a properly insulated home! Reach out for your Free Inspection!'),
+    (VID + '20250514_110341.mp4', 'Evaporator Coil Inspection', 'We will inspect your evaporator coil in every visit!'),
 ]
 ALT = {
     'rooftop.jpg': 'Rooftop condensers with refrigerant gauges connected',
@@ -59,7 +59,7 @@ ALT = {
     'cassette-4.jpg': 'Ceiling cassette mini split above kennels',
     'coil.jpg': 'Outdoor unit coil removed for cleaning',
 }
-PHOTO_CAPS = {'evap-coil.jpg': ('Evaporator Coil Inspection.', 'We will inspect your evaporator coil in every visit!')}
+PHOTO_CAPS = {}  # the coil caption now sits on its video
 PHOTOS = [(f, a, PHOTO_CAPS.get(f)) for f, a in ALT.items()]
 GALLERY_INTRO = ("There's much to see here. So, take your time, look around, and learn all there is to know about us. "
                  "We hope you enjoy our site and take a moment to drop us a line.")
@@ -307,12 +307,10 @@ def services_page():
 
 def gallery_page():
     vids = ''
-    for url, title, text, poster in VIDEOS:
-        cap = ''
-        if title:
-            cap = f'<figcaption><strong>{title}</strong>' + (f' {text}' if text else '') + '</figcaption>'
-        vids += (f'<figure class="video"><video controls preload="none" playsinline poster="../assets/img/{poster}">'
-                 f'<source src="{url}" type="video/mp4"></video>{cap}</figure>')
+    for url, title, text in VIDEOS:
+        cap = f'<figcaption><strong>{title}</strong>' + (f' {text}' if text else '') + '</figcaption>'
+        vids += (f'<figure class="video"><video controls preload="metadata" playsinline aria-label="{e(title)} video">'
+                 f'<source src="{url}#t=0.5" type="video/mp4"></video>{cap}</figure>')
     photos = ''
     for f, alt, cap in PHOTOS:
         c = f'<figcaption><strong>{cap[0]}</strong> {cap[1]}</figcaption>' if cap else ''
